@@ -1,0 +1,33 @@
+[project]
+name = "bottleneck-cli"
+version = "0.1.0"
+description = "A voice-based thinking debugger for hard work."
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "faster-whisper",
+    "sounddevice",
+]
+
+[project.scripts]
+bottleneck = "cli.main:main"
+
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["bottleneck-cli"]
+include = ["cli*", "core*", "infra*"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "COM", "RET", "SIM"]
+extend-ignore = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["cli", "core", "infra"]
+combine-as-imports = true
